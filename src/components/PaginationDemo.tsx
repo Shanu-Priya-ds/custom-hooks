@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import { items } from "../data/items";
 import usePagination from "../hooks/usePagination";
 import type { Pagination } from "../types/pagination";
@@ -6,7 +6,7 @@ import type { Pagination } from "../types/pagination";
 function PaginationDemo() {
 
     //states
-    const [totalItems, setTotalItems]= useState<number>(items.length);
+    const totalItems= items.length;
     const [itemsPerPage, setItemsPerPage] = useState<number>(5);
     const initialPage:number = 1;
 
@@ -14,13 +14,15 @@ function PaginationDemo() {
 
     const pagination:Pagination = usePagination({totalItems,itemsPerPage,initialPage});
 
-
+    const updateItemsPerPage = (e:React.ChangeEvent<HTMLSelectElement>)=>{
+        setItemsPerPage(Number(e.target.value));
+    }
     return <>
         <h1>Pagination Demo</h1>
         <div>
             <div>
                 <label>Items Per Page</label>
-                <select value={itemsPerPage}>
+                <select value={itemsPerPage} onChange={updateItemsPerPage}>
                     <option>5</option>
                     <option>10</option>
                     <option>15</option>
@@ -38,7 +40,6 @@ function PaginationDemo() {
                 <label>Page:</label>
                 <select>
                     {Array.from({length:pagination.totalPages},(_,i)=>(<option key={i} value={i+1}>{i+1}</option>))}
-                    {/* <option>1</option> */}
                 </select>
                 <span>of </span>
             </div>
@@ -46,7 +47,7 @@ function PaginationDemo() {
         </div>
         <div>
             <label>Showing items 1 - {pagination.totalPages} (Total on this page: {pagination.totalPages} )</label>
-            <button type="button">1</button>
+            {Array.from({length:pagination.totalPages},(_,i)=>(<button key={i} value={i+1}>{i+1}</button>))}
         </div>
     </>
 }
