@@ -15,7 +15,7 @@ function usePagination({ totalItems, itemsPerPage, initialPage }: PaginationInpu
 
     useEffect(() => {
         const newTotalPages = Math.ceil(totalItems / itemsPerPage);
-        setCurrentPage(prev => Math.min(prev, newTotalPages));
+        setCurrentPage(prev => Math.max(1, Math.min(prev, newTotalPages)));
     }, [itemsPerPage, totalItems]);
 
     const canNextPage = currentPage < totalPages;
@@ -40,7 +40,7 @@ function usePagination({ totalItems, itemsPerPage, initialPage }: PaginationInpu
         totalPages: totalPages,
         startIndex: startIndex,
         endIndex: endIndex,
-        itemsOnCurrentPage: itemsPerPage,//TODO: update the 
+        itemsOnCurrentPage: itemsPerPage, 
         nextPage: nextPage,
         prevPage: prevPage,
         canNextPage: canNextPage,
