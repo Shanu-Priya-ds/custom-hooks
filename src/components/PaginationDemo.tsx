@@ -17,6 +17,16 @@ function PaginationDemo() {
     const updateItemsPerPage = (e:React.ChangeEvent<HTMLSelectElement>)=>{
         setItemsPerPage(Number(e.target.value));
     }
+
+    function getPageItems(){
+        const pagesItems = [];
+        for(let i=pagination.startIndex; i<pagination.endIndex; i++){
+            pagesItems.push(<li key ={i}>{items[i]}</li>)
+        }
+            
+        return <ol>{pagesItems}</ol>;
+    }
+
     return <>
         <h1>Pagination Demo</h1>
         <div>
@@ -31,9 +41,7 @@ function PaginationDemo() {
             </div>
             <span>Total Items: {totalItems}</span>
         </div>
-        <ol>
-             {items.map((item)=><li>{item}</li>)}
-        </ol>
+        {getPageItems()}
         <div>
             <button type="button" onClick={pagination.prevPage}>Previous</button>
             <div>
