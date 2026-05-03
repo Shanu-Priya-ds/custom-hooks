@@ -16,6 +16,7 @@ function usePagination({ totalItems, itemsPerPage, initialPage }: PaginationInpu
     const canPrevPage = currentPage > 1;
 
     const nextPage = useCallback(()=>{
+        console.log("inside usepagination hook next page");
         setCurrentPage(prevPage => prevPage + 1)
     },[]);//empty dependency array, loads during component mounting
 

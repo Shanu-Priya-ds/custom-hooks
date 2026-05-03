@@ -5,8 +5,8 @@ export interface Pagination{
     endIndex:number;
     itemsOnCurrentPage:number;
     setPage:(pageNumber: number)=>void;
-    nextPage:(nextPage : number)=>void;
-    prevPage:(prevPage: number)=>void;
+    nextPage:()=>void;
+    prevPage:()=>void;
     canNextPage:boolean;
     canPrevPage:boolean;
 }
