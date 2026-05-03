@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useEffect } from "react";
 import type { Pagination, PaginationInputPros } from "../types/pagination";
 
 function usePagination({ totalItems, itemsPerPage, initialPage }: PaginationInputPros): Pagination {
@@ -9,21 +9,26 @@ function usePagination({ totalItems, itemsPerPage, initialPage }: PaginationInpu
     //varaible which gets updated on every render, these all are derived values from the other input props
     //update when input prop/hooks' state changes
     const startIndex = (currentPage - 1) * itemsPerPage;
-    const endIndex = startIndex + itemsPerPage;
+    const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
 
     const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+    useEffect(() => {
+        const newTotalPages = Math.ceil(totalItems / itemsPerPage);
+        setCurrentPage(prev => Math.min(prev, newTotalPages));
+    }, [itemsPerPage, totalItems]);
 
     const canNextPage = currentPage < totalPages;
     const canPrevPage = currentPage > 1;
 
-    const nextPage = useCallback(()=>{
+    const nextPage = ()=>{
         console.log("inside usepagination hook next page");
         setCurrentPage(prevPage => prevPage + 1)
-    },[itemsPerPage]);
+    };
 
-    const prevPage = useCallback(()=>{
+    const prevPage = ()=>{
         setCurrentPage(prevPage => prevPage - 1)
-    },[itemsPerPage]);
+    };
 
     const setPage = (pageNumber: number) => {
         setCurrentPage(pageNumber);
