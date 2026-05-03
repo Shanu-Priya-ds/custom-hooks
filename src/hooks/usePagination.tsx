@@ -8,8 +8,9 @@ function usePagination({ totalItems, itemsPerPage, initialPage }: PaginationInpu
 
     //varaible which gets updated on every render, these all are derived values from the other input props
     //update when input prop/hooks' state changes
-    const endIndex = currentPage * itemsPerPage;
-    const startIndex = (currentPage * itemsPerPage) - (endIndex - 1);
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+
     const totalPages = Math.ceil(totalItems / itemsPerPage);
 
     const canNextPage = currentPage < totalPages;
@@ -18,15 +19,15 @@ function usePagination({ totalItems, itemsPerPage, initialPage }: PaginationInpu
     const nextPage = useCallback(()=>{
         console.log("inside usepagination hook next page");
         setCurrentPage(prevPage => prevPage + 1)
-    },[]);//empty dependency array, loads during component mounting
+    },[itemsPerPage]);
 
     const prevPage = useCallback(()=>{
         setCurrentPage(prevPage => prevPage - 1)
-    },[]);
+    },[itemsPerPage]);
 
-    const setPage = useCallback((pageNumber: number) => {
+    const setPage = (pageNumber: number) => {
         setCurrentPage(pageNumber);
-    },[]);
+    };
 
     return {
         setPage: setPage,

@@ -16,15 +16,29 @@ function PaginationDemo() {
 
     const updateItemsPerPage = (e:React.ChangeEvent<HTMLSelectElement>)=>{
         setItemsPerPage(Number(e.target.value));
+        pagination.setPage(pagination.currentPage);
     }
 
-    function getPageItems(){
+    function getPageItems (){
         const pagesItems = [];
         for(let i=pagination.startIndex; i<pagination.endIndex; i++){
             pagesItems.push(<li key ={i}>{items[i]}</li>)
         }
             
         return <ol>{pagesItems}</ol>;
+    }
+
+    const handleNextPage = () =>{
+        if(pagination.canNextPage)
+        pagination.nextPage();
+    }
+     const handlePrevPage = () =>{
+        if(pagination.canPrevPage)
+        pagination.prevPage();
+    }
+
+    const handleUpdatePage = (e:React.ChangeEvent<HTMLSelectElement>)=>{
+        pagination.setPage(Number(e.target.value));
     }
 
     return <>
@@ -43,15 +57,15 @@ function PaginationDemo() {
         </div>
         {getPageItems()}
         <div>
-            <button type="button" onClick={pagination.prevPage}>Previous</button>
+            <button type="button" onClick={handlePrevPage}>Previous</button>
             <div>
                 <label>Page:</label>
-                <select>
+                <select value={pagination.currentPage} onChange={handleUpdatePage}>
                     {Array.from({length:pagination.totalPages},(_,i)=>(<option key={i} value={i+1}>{i+1}</option>))}
                 </select>
                 <span>of </span>
             </div>
-             <button type="button" onClick={pagination.nextPage}>Next</button>
+             <button type="button" onClick={handleNextPage}>Next</button>
         </div>
         <div>
             <label>Showing items 1 - {pagination.totalPages} (Total on this page: {pagination.totalPages} )</label>
