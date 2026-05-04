@@ -1,22 +1,28 @@
 import { useEffect, useState } from "react";
+import type { Debounce } from "../types/Debounce";
 
-function useDebounce({value,delay}){
+function useDebounce({value,delay}:Debounce){
 
 
     const [debouncedValue, setDeboucedValue] = useState(value);
    // const debouncedValue =value;
 
    useEffect(()=>{
+    console.log("inside useeffect")
     const timeOut = setTimeout(()=>{
         //update debounced value
         setDeboucedValue(value);
-    }, [delay,value]);
+        console.log(debouncedValue);
+    }, delay);
 
     return(()=>{
+        console.log("inside cleartimeout");
         clearTimeout(timeOut);
     })
 
-   },[value])
+   },[delay, value])
     return debouncedValue;
     
 }
+
+export default useDebounce;
