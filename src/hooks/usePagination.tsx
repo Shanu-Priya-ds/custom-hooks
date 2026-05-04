@@ -22,7 +22,7 @@ function usePagination({ totalItems, itemsPerPage, initialPage }: PaginationInpu
     const canPrevPage = currentPage > 1;
 
     const nextPage = ()=>{
-        console.log("inside usepagination hook next page");
+        console.log("inside use pagination hook next page");
         setCurrentPage(prevPage => prevPage + 1)
     };
 
